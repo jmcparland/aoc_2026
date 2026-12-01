@@ -11,5 +11,5 @@ We'll see if it sticks!
 **Event URL:** https://adventofcode.com/
 
 | Day | Title | Comments | Language | Part 1 | Part 2 |
-| :-: | - | - | :-: | :-: | :-: |
+| :-: | :- | :- | :-: | :-: | :-: |
 | [1](lib/d01.ml) | [Dusty Shed](https://adventofcode.com/2026/day/1) | Data Ingest / Histogram / Heap | OCaml | ✅ | ✅ |
