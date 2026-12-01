@@ -1,0 +1,4 @@
+(executable
+ (public_name aoc26)
+ (name main)
+ (libraries aoc26))

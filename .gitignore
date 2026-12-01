@@ -1,0 +1,8 @@
+# private, value-specific
+puzzles/
+data/
+test/
+
+# the usual suspects
+_build/
+.vscode/

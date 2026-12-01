@@ -1,0 +1,15 @@
+# Advent of Code 2026
+
+Continuing using Advent of Code for learning new-to-me languages, ...
+
+* [2024](https://github.com/jmcparland/aoc_2024): Haskell
+* [2025](https://github.com/jmcparland/aoc_2025): Common Lisp
+* 2026? **OCaml**
+
+We'll see if it sticks!
+
+**Event URL:** https://adventofcode.com/
+
+| Day | Title | Comments | Language | Part 1 | Part 2 |
+| :-: | - | - | :-: | :-: | :-: |
+| [1](lib/d01.ml) | [Dusty Shed](https://adventofcode.com/2026/day/1) | Data Ingest / Histogram / Heap | OCaml | ✅ | ✅ |
