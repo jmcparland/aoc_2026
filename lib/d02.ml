@@ -44,7 +44,7 @@ let histogrmam program_string =
     (program_from_string program_string)
 
 (* recursively choose the next station color and update the tally *)
-let rec d2_solve station hist_remaining acc_dist =
+let rec p2_solve station hist_remaining acc_dist =
   (* start with station choices from inventory *)
   let available = CM.bindings hist_remaining |> List.map fst in
   match prioritized_next_stations station available with
@@ -57,6 +57,6 @@ let rec d2_solve station hist_remaining acc_dist =
         + ((count - 1) * dist next_station next_station)
       in
       let hist_remaining = CM.remove next_station hist_remaining in
-      d2_solve next_station hist_remaining acc_dist
+      p2_solve next_station hist_remaining acc_dist
 
-let d2p2 program_string = d2_solve 'r' (histogrmam program_string) 0
+let d2p2 program_string = p2_solve 'r' (histogrmam program_string) 0
