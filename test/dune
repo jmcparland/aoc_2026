@@ -1,3 +1,11 @@
 (test
- (name test_aoc26)
+ (name test_common)
+ (libraries aoc26))
+
+(test
+ (name test_d01)
+ (libraries aoc26))
+
+(test
+ (name test_d02)
  (libraries aoc26))

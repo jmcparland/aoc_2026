@@ -1,10 +1,6 @@
 # private, value-specific
 puzzles/
 data/
-!test/
-test/*
-!test/dune
-!test/test_aoc26.ml
 
 # the usual suspects
 _build/
