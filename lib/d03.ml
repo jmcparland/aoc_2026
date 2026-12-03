@@ -1,7 +1,7 @@
 (** FOUNDATIONS **)
 
 (* list of puzzle lines from input lines *)
-let rec puzzle_spliter lines =
+let puzzle_spliter lines =
   let rec line_loop remaining_items current_puzzle puzzles =
     match remaining_items with
     | [] -> List.rev (List.rev current_puzzle :: puzzles)
@@ -69,7 +69,7 @@ let d3p1 file_name =
   Common.slurp_lines file_name
   |> puzzle_spliter |> List.map puzzle_of_lines |> List.map count_boxes
 
-(** PART 2 **)
+(** PART TWO **)
 
 (* given top-left point, a list of possible second points that are to the right and below it *)
 let possibles p w = List.filter (fun w' -> w < w') p.coords
@@ -89,9 +89,17 @@ let find_rotsq p =
     (fun w -> List.filter_map (check_rotsq p w) (possibles p w))
     p.coords
 
-(* workflow for part two *)
+(* PART TWO WORKFLOW *)
 let d3p2 file_name =
   Common.slurp_lines file_name
   |> puzzle_spliter |> List.map puzzle_of_lines |> List.map find_rotsq
   |> List.map List.length
   |> List.map (fun n -> n / 2)
+
+  (* For point p, consider all points q > p.
+     With ordinary (x,y) tuple ordering, that's everything to the right
+     and directly below. Construct u and v to complete the square and
+     check if they're in the set. Since it's fast enough, no need for
+     bounds checking on the constructed points or filtering that each
+     square will appear twice -- just tally all and divide by two. *)
+
