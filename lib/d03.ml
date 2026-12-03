@@ -1,10 +1,16 @@
-(* ingest list of puzzles *)
-let rec puzzle_spliter remaining_items current_puzzle puzzles =
-  match remaining_items with
-  | [] -> List.rev (List.rev current_puzzle :: puzzles)
-  | "" :: rest -> puzzle_spliter rest [] (List.rev current_puzzle :: puzzles)
-  | item :: rest -> puzzle_spliter rest (item :: current_puzzle) puzzles
+(** FOUNDATIONS **)
 
+(* list of puzzle lines from input lines *)
+let rec puzzle_spliter lines =
+  let rec line_loop remaining_items current_puzzle puzzles =
+    match remaining_items with
+    | [] -> List.rev (List.rev current_puzzle :: puzzles)
+    | "" :: rest -> line_loop rest [] (List.rev current_puzzle :: puzzles)
+    | item :: rest -> line_loop rest (item :: current_puzzle) puzzles
+  in
+  line_loop lines [] []
+
+(* extract column indices of '#' in a row string *)
 let cols_from_row_str row_str =
   let rec cols idx acc =
     match String.index_from_opt row_str idx '#' with
@@ -13,19 +19,18 @@ let cols_from_row_str row_str =
   in
   cols 0 []
 
-let puzzle_coords puzzle =
+(* extract full coordinates of '#' in a puzzle text *)
+let puzzle_coords puzzle_lines =
   List.mapi
     (fun row_idx row ->
       List.map (fun col -> (row_idx, col)) (cols_from_row_str row))
-    puzzle
+    puzzle_lines
   |> List.flatten
 
+(* module for point operations, necessary for creating the set lookup *)
 module Point = struct
   type t = int * int
 
-  (* let compare (x0, y0) (x1, y1) =
-    let dx = x1 - x0 and dy = y1 - y0 in
-    if dx = 0 && dy = 0 then 0 else if dx > 0 && dy >= 0 then 1 else -1 *)
   let compare = compare
   let equal = ( = )
 end
@@ -34,11 +39,15 @@ module PointSet = Set.Make (Point)
 
 type puzzle = { size : int; coords : Point.t list; lu : PointSet.t }
 
-let pz row_strs =
+(** PART ONE **)
+
+(* convert a list of row strings into a puzzle record *)
+let puzzle_of_lines row_strs =
   let coords = puzzle_coords row_strs in
   let point_set = PointSet.of_list coords in
   { size = List.length row_strs; coords; lu = point_set }
 
+(* count the number of ordinary boxes in a puzzle *)
 let count_boxes puzzle =
   let count_from (x, y) =
     let delta_max = min (puzzle.size - 1 - x) (puzzle.size - 1 - y) in
@@ -55,14 +64,17 @@ let count_boxes puzzle =
   in
   List.fold_left (fun acc coord -> acc + count_from coord) 0 puzzle.coords
 
+(** PART ONE WORKFLOW **)
 let d3p1 file_name =
-  puzzle_spliter (Common.slurp_lines file_name) [] []
-  |> List.map pz |> List.map count_boxes
+  Common.slurp_lines file_name
+  |> puzzle_spliter |> List.map puzzle_of_lines |> List.map count_boxes
 
-(** PART 2*)
+(** PART 2 **)
 
+(* given top-left point, a list of possible second points that are to the right and below it *)
 let possibles p w = List.filter (fun w' -> w < w') p.coords
 
+(* construct the third and fourt points and check if they exist in the puzzle *)
 let check_rotsq p ((x0, y0) : Point.t) ((x1, y1) : Point.t) =
   let dx = x1 - x0 and dy = y1 - y0 in
   let x2 = x0 - dy and y2 = y0 + dx in
@@ -71,12 +83,15 @@ let check_rotsq p ((x0, y0) : Point.t) ((x1, y1) : Point.t) =
     Some ((x0, y0), (x1, y1), (x2, y2), (x3, y3))
   else None
 
+(* find all rotated squares in a puzzle (produces a dup of each) *)
 let find_rotsq p =
   List.concat_map
     (fun w -> List.filter_map (check_rotsq p w) (possibles p w))
     p.coords
 
+(* workflow for part two *)
 let d3p2 file_name =
-  puzzle_spliter (Common.slurp_lines file_name) [] []
-  |> List.map pz |> List.map find_rotsq |> List.map List.length
+  Common.slurp_lines file_name
+  |> puzzle_spliter |> List.map puzzle_of_lines |> List.map find_rotsq
+  |> List.map List.length
   |> List.map (fun n -> n / 2)
