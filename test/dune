@@ -1,11 +1,20 @@
 (test
  (name test_common)
+ (modules test_common)
  (libraries aoc26))
 
 (test
  (name test_d01)
+ (modules test_d01)
  (libraries aoc26))
 
 (test
  (name test_d02)
+ (modules test_d02)
  (libraries aoc26))
+
+(test
+ (name test_d03)
+ (modules test_d03)
+ (libraries aoc26)
+ (deps ../data/03-test.txt ../data/03-rot.txt))
