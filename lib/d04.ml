@@ -3,21 +3,22 @@
 
 let clock str n =
   let representatives = Array.make n '?' in
-  let clist = String.to_seq str |> List.of_seq in
-  let rec loop idx remaining =
-    match remaining with
-    | [] -> Some representatives (* SUCCESS *)
-    | '?' :: rest -> loop (idx + 1) rest
-    | c :: rest -> (
+  let len = String.length str in
+  let rec loop idx =
+    if idx >= len then Some representatives
+    else
+      let c = str.[idx] in
+      if c = '?' then loop (idx + 1)
+      else
         let j = idx mod n in
         match representatives.(j) with
         | '?' ->
             representatives.(j) <- c;
-            loop (idx + 1) rest
-        | r when r = c -> loop (idx + 1) rest
-        | _ -> None (* ABORT! *))
+            loop (idx + 1)
+        | r when r = c -> loop (idx + 1)
+        | _ -> None (* ABORT! *)
   in
-  loop 0 clist
+  loop 0
 
 let first_consistent str =
   let rec loop n =
