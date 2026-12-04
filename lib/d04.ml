@@ -3,9 +3,8 @@
     is overconstrained. *)
 
 let clock str n =
-  let arr = Array.of_seq (String.to_seq str) in
   let observed = Array.make n [] in
-  Array.iteri (fun i c -> observed.(i mod n) <- c :: observed.(i mod n)) arr;
+  String.iteri (fun i c -> observed.(i mod n) <- c :: observed.(i mod n)) str;
   observed
 
 let is_overconstrained obs_list =
