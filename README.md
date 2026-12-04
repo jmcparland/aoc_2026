@@ -15,3 +15,4 @@ We'll see if it sticks!
 | [1](lib/d01.ml) | [Dusty Shed](https://adventofcode.com/2026/day/1) | Data Ingest / Histogram / Heap | OCaml | ✅ | ✅ |
 | [2](lib/d02.ml) | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | Modulo Arithmetic, Greedy Consumption | OCaml | ✅ | ✅ |
 | [3](lib/d03.ml) | [Foggy Forest](https://adventofcode.com/2026/day/3) | Count shapes in table | OCaml | ✅ | ✅ |
+| [4](lib/d04.ml) | [Perilous Pier](https://adventofcode.com/2026/day/4) | Smallest pattern size with constraints | OCaml | ✅ | ✅ |

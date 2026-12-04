@@ -1,4 +1,6 @@
-let tests = [ "rgbrgbrgbr"; "?rv"; "o??v???y"; "??bg?v??"; "??b?????"; "???" ]
+(** Strategy: Wrap the string around a circle with n bins. If any bin contains
+    more than one color, it's overconstrained. Find the first n such that no bin
+    is overconstrained. *)
 
 let clock str n =
   let arr = Array.of_seq (String.to_seq str) in
@@ -23,8 +25,6 @@ let first_consistent str =
 let p1 file_name =
   Common.slurp_lines file_name
   |> List.map first_consistent |> List.fold_left ( + ) 0
-
-(** PART TWO **)
 
 let p2 file_name =
   Common.slurp_lines file_name |> String.concat "" |> first_consistent
