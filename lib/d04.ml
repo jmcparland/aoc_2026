@@ -1,24 +1,28 @@
-(** Strategy: Wrap the string around a circle with n bins. If any bin contains
-    more than one color, it's overconstrained. Find the first n such that no bin
-    is overconstrained. *)
+(** Strategy: Wrap the string around a circle with n bins, tracking the
+    designated representative for each bin. If there is a conflict, abort. *)
 
 let clock str n =
-  let observed = Array.make n [] in
-  String.iteri (fun i c -> observed.(i mod n) <- c :: observed.(i mod n)) str;
-  observed
-
-let is_overconstrained obs_list =
-  obs_list
-  |> List.filter (( <> ) '?')
-  |> List.sort_uniq Char.compare
-  |> List.length > 1
-
-let is_consistent str n =
-  clock str n
-  |> Array.for_all (fun obs_list -> not (is_overconstrained obs_list))
+  let representatives = Array.make n '?' in
+  let clist = String.to_seq str |> List.of_seq in
+  let rec loop idx remaining =
+    match remaining with
+    | [] -> Some representatives (* SUCCESS *)
+    | '?' :: rest -> loop (idx + 1) rest
+    | c :: rest -> (
+        let j = idx mod n in
+        match representatives.(j) with
+        | '?' ->
+            representatives.(j) <- c;
+            loop (idx + 1) rest
+        | r when r = c -> loop (idx + 1) rest
+        | _ -> None (* ABORT! *))
+  in
+  loop 0 clist
 
 let first_consistent str =
-  let rec loop n = if is_consistent str n then n else loop (n + 1) in
+  let rec loop n =
+    match clock str n with Some _ -> n | None -> loop (n + 1)
+  in
   loop 1
 
 let p1 file_name =
