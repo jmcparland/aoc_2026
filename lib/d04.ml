@@ -23,3 +23,8 @@ let first_consistent str =
 let p1 file_name =
   Common.slurp_lines file_name
   |> List.map first_consistent |> List.fold_left ( + ) 0
+
+(** PART TWO **)
+
+let p2 file_name =
+  Common.slurp_lines file_name |> String.concat "" |> first_consistent
