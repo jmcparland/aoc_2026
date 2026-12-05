@@ -16,3 +16,4 @@ We'll see if it sticks!
 | [2](lib/d02.ml) | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | Modulo Arithmetic, Greedy Consumption | OCaml | ✅ | ✅ |
 | [3](lib/d03.ml) | [Foggy Forest](https://adventofcode.com/2026/day/3) | Count shapes in table | OCaml | ✅ | ✅ |
 | [4](lib/d04.ml) | [Perilous Pier](https://adventofcode.com/2026/day/4) | Smallest pattern size with constraints | OCaml | ✅ | ✅ |
+| [5](lib/d05.ml) | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | List applicatives | OCaml | ✅ | ✅ |
