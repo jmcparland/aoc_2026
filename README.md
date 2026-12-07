@@ -6,7 +6,16 @@ Continuing using Advent of Code for learning new-to-me languages, ...
 * [2025](https://github.com/jmcparland/aoc_2025): Common Lisp
 * 2026? **OCaml**
 
-We'll see if it sticks!
+# Highlights
+
+* I made it to Day 5 before getting dinged by Reddit moderation. I just deleted the solution post. Sometimes it's just not worth it.
+* Day 6 was the first "real work," requiring some thinking -- more so, for example, if one does not infer that translation of coordinates may be necessary... yeah.
+* Also Day 6:
+  * This is the first year where the (functional) languages really look and feel the same.
+  * "I know what I want to do, now what's the syntax?"
+  * Seeing I'm irked more often than not when looking for an OCaml-equivalent function for what I knew in Haskell.
+  * I'd like to be a little more loosey-goosey as I might in Common Lisp.
+  * I miss list comprehensions...
 
 **Event URL:** https://adventofcode.com/
 
