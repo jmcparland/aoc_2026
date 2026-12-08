@@ -15,6 +15,7 @@ Continuing using Advent of Code for learning new-to-me languages, ...
   * Seeing I'm irked more often than not when looking for an OCaml-equivalent function for what I knew in Haskell.
   * I'd like to be a little more loosey-goosey as I might in Common Lisp.
   * I miss list comprehensions...
+* Day 7: Ever look at a puzzle and sigh? I'm not in the mood to write a Gauss-Jordan elimination or hunt down a library -- at least not when I'm focusing on learning the language itself. Maybe I'll circle back -- TBD.
 
 **Event URL:** https://adventofcode.com/
 
@@ -26,3 +27,4 @@ Continuing using Advent of Code for learning new-to-me languages, ...
 | [4](lib/d04.ml) | [Perilous Pier](https://adventofcode.com/2026/day/4) | Smallest pattern size with constraints | OCaml | ✅ | ✅ |
 | [5](lib/d05.ml) | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | List applicatives | OCaml | ✅ | ✅ |
 | [6](lib/d06.ml) | [Obscured Airfield](https://adventofcode.com/2026/day/6) | Graphs, Grid Transforms | OCaml | ✅ | ✅ |
+| 7 | [Obscured Airfield](https://adventofcode.com/2026/day/7) | **(SKIP)** Linear Equations | OCaml |  |  |
