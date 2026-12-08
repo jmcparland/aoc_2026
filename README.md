@@ -27,4 +27,4 @@ Continuing using Advent of Code for learning new-to-me languages, ...
 | [4](lib/d04.ml) | [Perilous Pier](https://adventofcode.com/2026/day/4) | Smallest pattern size with constraints | OCaml | ✅ | ✅ |
 | [5](lib/d05.ml) | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | List applicatives | OCaml | ✅ | ✅ |
 | [6](lib/d06.ml) | [Obscured Airfield](https://adventofcode.com/2026/day/6) | Graphs, Grid Transforms | OCaml | ✅ | ✅ |
-| 7 | [Obscured Airfield](https://adventofcode.com/2026/day/7) | **(SKIP)** Linear Equations | OCaml |  |  |
+| 7 | [Lava Flows](https://adventofcode.com/2026/day/7) | **(SKIP)** Linear Equations | OCaml |  |  |
