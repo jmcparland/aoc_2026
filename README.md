@@ -29,4 +29,4 @@ Continuing using Advent of Code for learning new-to-me languages, ...
 | [5](lib/d05.ml) | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | List applicatives | OCaml | ✅ | ✅ |
 | [6](lib/d06.ml) | [Obscured Airfield](https://adventofcode.com/2026/day/6) | Graphs, Grid Transforms | OCaml | ✅ | ✅ |
 | 7 | [Lava Flows](https://adventofcode.com/2026/day/7) | **(SKIP)** Linear Equations | OCaml |  |  |
-| [8](lib/d08.ml) | [Word Pass](https://adventofcode.com/2026/day/8) | Be smarter than brute force. | OCaml | ✅ | ✅ |
+| [8](lib/d08.ml) | [Word Pass](https://adventofcode.com/2026/day/8) | Be smarter than brute force. Map back to source. | OCaml | ✅ | ✅ |
