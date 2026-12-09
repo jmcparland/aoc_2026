@@ -10,6 +10,15 @@ type symbol =
   | BottomRight
   | Unknown
 
+let symbol_check =
+  [ Block; Horizontal; Vertical; TopLeft; TopRight; BottomLeft; BottomRight ]
+
+module SymSet = Set.Make (struct
+  type t = symbol
+
+  let compare = compare
+end)
+
 let char_to_symbol c =
   match c with
   | '#' -> Block
@@ -63,6 +72,39 @@ A symbol at r c can be:
     Above not in Blocked, Horizontal, BottomLeft, BottomRight
     Right not in Blocked, Vertical, TopLeft, BottomLeft
 *)
+
+let can_be g r c s =
+  let s' = get g r c in
+  if s' <> Unknown then false
+  else
+    match s with
+    | Vertical ->
+        (not
+           (SymSet.mem (above g r c)
+              (SymSet.of_list [ Block; Horizontal; BottomLeft; BottomRight ])))
+        && (not
+              (SymSet.mem (below g r c)
+                 (SymSet.of_list [ Block; Horizontal; TopLeft; TopRight ])))
+        && (not
+              (SymSet.mem (left g r c)
+                 (SymSet.of_list [ Horizontal; BottomLeft; TopLeft ])))
+        && not
+             (SymSet.mem (right g r c)
+                (SymSet.of_list [ Horizontal; TopRight; BottomRight ]))
+    | Horizontal ->
+        (not
+           (SymSet.mem (above g r c)
+              (SymSet.of_list [ Vertical; TopLeft; TopRight ])))
+        && (not
+              (SymSet.mem (below g r c)
+                 (SymSet.of_list [ Vertical; BottomLeft; BottomRight ])))
+        && (not
+              (SymSet.mem (left g r c)
+                 (SymSet.of_list [ Block; Vertical; TopRight; BottomRight ])))
+        && not
+             (SymSet.mem (right g r c)
+                (SymSet.of_list [ Block; Vertical; TopLeft; BottomLeft ]))
+    | _ -> false
 
 (* file work *)
 
