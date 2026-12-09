@@ -13,12 +13,6 @@ type symbol =
 let symbol_check =
   [ Block; Horizontal; Vertical; TopLeft; TopRight; BottomLeft; BottomRight ]
 
-module SymSet = Set.Make (struct
-  type t = symbol
-
-  let compare = compare
-end)
-
 let char_to_symbol c =
   match c with
   | '#' -> Block
@@ -30,6 +24,23 @@ let char_to_symbol c =
   | 'L' -> BottomLeft
   | 'J' -> BottomRight
   | x -> failwith (Printf.sprintf "Failed to parse '%c'" x)
+
+(*
+| takes 2 microseconds to print.
+- takes 3 microseconds to print.
+F takes 5 microseconds to print.
+7 takes 7 microseconds to print.
+L takes 11 microseconds to print.
+J takes 13 microseconds to print. *)
+let symbol_score s =
+  match s with
+  | Vertical -> 2
+  | Horizontal -> 3
+  | TopLeft -> 5
+  | TopRight -> 7
+  | BottomLeft -> 11
+  | BottomRight -> 13
+  | _ -> 0
 
 type grid_t = { rows : int; cols : int; grid : symbol array array }
 
@@ -49,91 +60,52 @@ let can_be g r c s =
   let s' = get g r c in
   if s' <> Unknown then false
   else
+    let above_s = above g r c in
+    let below_s = below g r c in
+    let left_s = left g r c in
+    let right_s = right g r c in
     match s with
-    (*  Vertical if (r,c) is Unknown AND:
-    Above not in Blocked, Horizontal, BottomLeft, BottomRight
-    Below not in Blocked, Horizontal, TopLeft, TopRight
-    Left is not Horizontal, BottomLeft, TopLeft
-    Right is not Horizontal, TopRight, BottomRight *)
     | Vertical ->
-        (not
-           (SymSet.mem (above g r c)
-              (SymSet.of_list [ Block; Horizontal; BottomLeft; BottomRight ])))
-        && (not
-              (SymSet.mem (below g r c)
-                 (SymSet.of_list [ Block; Horizontal; TopLeft; TopRight ])))
-        && (not
-              (SymSet.mem (left g r c)
-                 (SymSet.of_list [ Horizontal; BottomLeft; TopLeft ])))
-        && not
-             (SymSet.mem (right g r c)
-                (SymSet.of_list [ Horizontal; TopRight; BottomRight ]))
-    (* Horizontal if (r,c) is Unknown AND:
-    Above not in Vertical, TopLeft, TopRight
-    Below not in Vertical, BottomLeft, BottomRight
-    Left not in Blocked, Vertical, TopRight, BottomRight
-    Right not in Blocked, Vertical, TopLeft, BottomLeft *)
+        (not (List.mem above_s [ Block; Horizontal; BottomLeft; BottomRight ]))
+        && (not (List.mem below_s [ Block; Horizontal; TopLeft; TopRight ]))
+        && (not (List.mem left_s [ Horizontal; BottomLeft; TopLeft ]))
+        && not (List.mem right_s [ Horizontal; TopRight; BottomRight ])
     | Horizontal ->
-        (not (List.mem (above g r c) [ Vertical; TopLeft; TopRight ]))
-        && (not (List.mem (below g r c) [ Vertical; BottomLeft; BottomRight ]))
-        && (not
-              (List.mem (left g r c) [ Block; Vertical; TopRight; BottomRight ]))
-        && not (List.mem (right g r c) [ Block; Vertical; TopLeft; BottomLeft ])
-    (* TopLeft if (r,c) is Unknown AND:
-    Left not in Horizontal, TopLeft, BottomLeft
-    Right not in Blocked, Vertical, TopLeft, BottomLeft
-    Above not in Vertical, TopLeft, TopRight
-    Below not in Blocked, Horizontal, TopLeft, TopRight *)
+        (not (List.mem above_s [ Vertical; TopLeft; TopRight ]))
+        && (not (List.mem below_s [ Vertical; BottomLeft; BottomRight ]))
+        && (not (List.mem left_s [ Block; Vertical; TopRight; BottomRight ]))
+        && not (List.mem right_s [ Block; Vertical; TopLeft; BottomLeft ])
     | TopLeft ->
-        (not (List.mem (above g r c) [ Vertical; TopLeft; TopRight ]))
-        && (not
-              (List.mem (below g r c) [ Block; Horizontal; TopLeft; TopRight ]))
-        && (not (List.mem (left g r c) [ Horizontal; TopLeft; BottomLeft ]))
-        && not (List.mem (right g r c) [ Block; Vertical; TopLeft; BottomLeft ])
-    (* TopRight
-       Right not in Horizontal, TopRight, BottomRight
-    Left not in Blocked, Vertical, TopRight, BottomRight
-    Above not in Vertical, TopLeft, TopRight
-    Below not in Blocked, Horizontal, TopLeft, TopRight *)
+        (not (List.mem above_s [ Vertical; TopLeft; TopRight ]))
+        && (not (List.mem below_s [ Block; Horizontal; TopLeft; TopRight ]))
+        && (not (List.mem left_s [ Horizontal; TopLeft; BottomLeft ]))
+        && not (List.mem right_s [ Block; Vertical; TopLeft; BottomLeft ])
     | TopRight ->
-        (not (List.mem (above g r c) [ Vertical; TopLeft; TopRight ]))
-        && (not
-              (List.mem (below g r c) [ Block; Horizontal; TopRight; TopLeft ]))
-        && (not
-              (List.mem (left g r c) [ Block; Vertical; TopRight; BottomRight ]))
-        && not (List.mem (right g r c) [ Horizontal; TopRight; BottomRight ])
-    (* BottomLeft
-    Above not in Blocked, Horizontal, BottomLeft, BottomRight
-    Below not in Vertical, BottomLeft, BottomRight
-    Left not in Horizontal, TopLeft, BottomLeft
-    Right not in Blocked, Vertical, TopLeft, BottomLeft *)
+        (not (List.mem above_s [ Vertical; TopLeft; TopRight ]))
+        && (not (List.mem below_s [ Block; Horizontal; TopRight; TopLeft ]))
+        && (not (List.mem left_s [ Block; Vertical; TopRight; BottomRight ]))
+        && not (List.mem right_s [ Horizontal; TopRight; BottomRight ])
     | BottomLeft ->
-        (not
-           (List.mem (above g r c)
-              [ Block; Horizontal; BottomLeft; BottomRight ]))
-        && (not (List.mem (below g r c) [ Vertical; BottomLeft; BottomRight ]))
-        && (not (List.mem (left g r c) [ Horizontal; TopLeft; BottomLeft ]))
-        && not (List.mem (right g r c) [ Block; Vertical; TopLeft; BottomLeft ])
-    (* BottomRight
-       Above not in Blocked, Horizontal, BottomLeft, BottomRight
-       Below not in Vertical, BottomLeft, BottomRight
-       Left not in Blocked, Vertical, TopRight, BottomRight
-       Right not in Horizontal, TopRight, BottomRight *)
+        (not (List.mem above_s [ Block; Horizontal; BottomLeft; BottomRight ]))
+        && (not (List.mem below_s [ Vertical; BottomLeft; BottomRight ]))
+        && (not (List.mem left_s [ Horizontal; TopLeft; BottomLeft ]))
+        && not (List.mem right_s [ Block; Vertical; TopLeft; BottomLeft ])
     | BottomRight ->
-        (not
-           (List.mem (above g r c)
-              [ Block; Horizontal; BottomLeft; BottomRight ]))
-        && (not (List.mem (below g r c) [ Vertical; BottomLeft; BottomRight ]))
-        && (not
-              (List.mem (left g r c) [ Block; Vertical; TopRight; BottomRight ]))
-        && not (List.mem (right g r c) [ Horizontal; TopRight; BottomRight ])
+        (not (List.mem above_s [ Block; Horizontal; BottomLeft; BottomRight ]))
+        && (not (List.mem below_s [ Vertical; BottomLeft; BottomRight ]))
+        && (not (List.mem left_s [ Block; Vertical; TopRight; BottomRight ]))
+        && not (List.mem right_s [ Horizontal; TopRight; BottomRight ])
     | _ -> false
+
+let allowable_symbols g r c =
+  [ Block; Vertical; Horizontal; TopLeft; TopRight; BottomLeft; BottomRight ]
+  |> List.filter (fun s -> can_be g r c s)
 
 (* file work *)
 
 let ingest filename = Common.slurp_lines filename |> List.filter (( <> ) "")
 
-let meta lines =
+let lines_to_grid lines =
   let y = List.length lines in
   let x = lines |> List.hd |> String.length in
   let m = Array.make_matrix y x Unknown in
@@ -144,3 +116,30 @@ let meta lines =
     lines;
 
   { rows = y; cols = x; grid = m }
+
+let rec improve g rounds =
+  let changed = ref false in
+  for r = 0 to g.rows - 1 do
+    for c = 0 to g.cols - 1 do
+      let allowable = allowable_symbols g r c in
+      if List.length allowable = 1 then (
+        g.grid.(r).(c) <- List.hd allowable;
+        changed := true)
+    done
+  done;
+  if not !changed then rounds else improve g (rounds + 1)
+
+let score g =
+  let s = ref 0 in
+  for r = 0 to g.rows - 1 do
+    for c = 0 to g.cols - 1 do
+      s := !s + ((1 + r + (1000 * c)) * symbol_score g.grid.(r).(c))
+    done
+  done;
+  !s
+
+let p1 filename =
+  let lines = ingest filename in
+  let grid = lines_to_grid lines in
+  let _ = improve grid 0 in
+  score grid
