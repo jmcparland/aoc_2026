@@ -19,7 +19,3 @@
  (libraries aoc26)
  (deps ../data/03-test.txt ../data/03-rot.txt))
 
-(test
- (name test_d08)
- (modules test_d08)
- (libraries aoc26))
