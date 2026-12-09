@@ -48,29 +48,9 @@ let right g r c = get g r (c + 1)
 (*
 A symbol at r c can be:
 
-  Vertical if (r,c) is Unknown AND:
-    Above not in Blocked, Horizontal, BottomLeft, BottomRight
-    Below not in Blocked, Horizontal, TopLeft, TopRight
-    Left is not Horizontal, BottomLeft, TopLeft
-    Right is not Horizontal, TopRight, BottomRight
 
-  Horizontal if (r,c) is Unknown AND:
-    Above not in Vertical, TopLeft, TopRight
-    Below not in Vertical, BottomLeft, BottomRight
-    Left not in Blocked, Vertical, TopRight, BottomRight
-    Right not in Blocked, Vertical, TopLeft, TopRight
 
-  TopLeft if (r,c) is Unknown AND:
-    Right not in Blocked, Vertical, TopLeft, BottomLeft
-    Below not in Blocked, Horizontal, TopLeft, TopRight
 
-  TopRight
-    Left not in Blocked, Vertical, TopRight, BottomRight
-    Below not in Blocked, Horizontal, TopLeft, TopRight
-
-  BottomLeft
-    Above not in Blocked, Horizontal, BottomLeft, BottomRight
-    Right not in Blocked, Vertical, TopLeft, BottomLeft
 *)
 
 let can_be g r c s =
@@ -78,6 +58,11 @@ let can_be g r c s =
   if s' <> Unknown then false
   else
     match s with
+    (*  Vertical if (r,c) is Unknown AND:
+    Above not in Blocked, Horizontal, BottomLeft, BottomRight
+    Below not in Blocked, Horizontal, TopLeft, TopRight
+    Left is not Horizontal, BottomLeft, TopLeft
+    Right is not Horizontal, TopRight, BottomRight *)
     | Vertical ->
         (not
            (SymSet.mem (above g r c)
@@ -91,7 +76,84 @@ let can_be g r c s =
         && not
              (SymSet.mem (right g r c)
                 (SymSet.of_list [ Horizontal; TopRight; BottomRight ]))
+    (* Horizontal if (r,c) is Unknown AND:
+    Above not in Vertical, TopLeft, TopRight
+    Below not in Vertical, BottomLeft, BottomRight
+    Left not in Blocked, Vertical, TopRight, BottomRight
+    Right not in Blocked, Vertical, TopLeft, TopRight *)
     | Horizontal ->
+        (not
+           (SymSet.mem (above g r c)
+              (SymSet.of_list [ Vertical; TopLeft; TopRight ])))
+        && (not
+              (SymSet.mem (below g r c)
+                 (SymSet.of_list [ Vertical; BottomLeft; BottomRight ])))
+        && (not
+              (SymSet.mem (left g r c)
+                 (SymSet.of_list [ Block; Vertical; TopRight; BottomRight ])))
+        && not
+             (SymSet.mem (right g r c)
+                (SymSet.of_list [ Block; Vertical; TopLeft; BottomLeft ]))
+    (* TopLeft if (r,c) is Unknown AND:
+    Left not in Horizontal, TopLeft, BottomLeft
+    Right not in Blocked, Vertical, TopLeft, BottomLeft
+    Above not in Vertical, TopLeft, TopRight
+    Below not in Blocked, Horizontal, TopLeft, TopRight *)
+    | TopLeft ->
+        (not
+           (SymSet.mem (above g r c)
+              (SymSet.of_list [ Vertical; TopLeft; TopRight ])))
+        && (not
+              (SymSet.mem (below g r c)
+                 (SymSet.of_list [ Vertical; BottomLeft; BottomRight ])))
+        && (not
+              (SymSet.mem (left g r c)
+                 (SymSet.of_list [ Block; Vertical; TopRight; BottomRight ])))
+        && not
+             (SymSet.mem (right g r c)
+                (SymSet.of_list [ Block; Vertical; TopLeft; BottomLeft ]))
+    (* TopRight
+       Right not in Horizontal, TopRight, BottomRight
+    Left not in Blocked, Vertical, TopRight, BottomRight
+    Above not in Vertical, TopLeft, TopRight
+    Below not in Blocked, Horizontal, TopLeft, TopRight *)
+    | TopRight ->
+        (not
+           (SymSet.mem (above g r c)
+              (SymSet.of_list [ Vertical; TopLeft; TopRight ])))
+        && (not
+              (SymSet.mem (below g r c)
+                 (SymSet.of_list [ Vertical; BottomLeft; BottomRight ])))
+        && (not
+              (SymSet.mem (left g r c)
+                 (SymSet.of_list [ Block; Vertical; TopRight; BottomRight ])))
+        && not
+             (SymSet.mem (right g r c)
+                (SymSet.of_list [ Block; Vertical; TopLeft; BottomLeft ]))
+    (* BottomLeft
+    Above not in Blocked, Horizontal, BottomLeft, BottomRight
+    Below not in Vertical, BottomLeft, BottomRight
+    Left not in Horizontal, TopLeft, BottomLeft
+    Right not in Blocked, Vertical, TopLeft, BottomLeft *)
+    | BottomLeft ->
+        (not
+           (SymSet.mem (above g r c)
+              (SymSet.of_list [ Vertical; TopLeft; TopRight ])))
+        && (not
+              (SymSet.mem (below g r c)
+                 (SymSet.of_list [ Vertical; BottomLeft; BottomRight ])))
+        && (not
+              (SymSet.mem (left g r c)
+                 (SymSet.of_list [ Block; Vertical; TopRight; BottomRight ])))
+        && not
+             (SymSet.mem (right g r c)
+                (SymSet.of_list [ Block; Vertical; TopLeft; BottomLeft ]))
+    (* BottomRight
+       Above not in Blocked, Horizontal, BottomLeft, BottomRight
+       Below not in Vertical, BottomLeft, BottomRight
+       Left not in Blocked, Vertical, TopRight, BottomRight
+       Right not in Horizontal, TopRight, BottomRight *)
+    | BottomRight ->
         (not
            (SymSet.mem (above g r c)
               (SymSet.of_list [ Vertical; TopLeft; TopRight ])))
