@@ -25,13 +25,17 @@ let char_to_symbol c =
   | 'J' -> BottomRight
   | x -> failwith (Printf.sprintf "Failed to parse '%c'" x)
 
-(*
-| takes 2 microseconds to print.
-- takes 3 microseconds to print.
-F takes 5 microseconds to print.
-7 takes 7 microseconds to print.
-L takes 11 microseconds to print.
-J takes 13 microseconds to print. *)
+let symbol_to_char s =
+  match s with
+  | Block -> '#'
+  | Unknown -> '.'
+  | Vertical -> '|'
+  | Horizontal -> '-'
+  | TopLeft -> 'F'
+  | TopRight -> '7'
+  | BottomLeft -> 'L'
+  | BottomRight -> 'J'
+
 let symbol_score s =
   match s with
   | Vertical -> 2
@@ -42,11 +46,11 @@ let symbol_score s =
   | BottomRight -> 13
   | _ -> 0
 
-type grid_t = { rows : int; cols : int; grid : symbol array array }
+type 't grid_t = { rows : int; cols : int; grid : 't array array }
 
 (* fetching from grid *)
 
-let get (g : grid_t) r c =
+let get (g : 't grid_t) r c =
   if r < 0 || r >= g.rows || c < 0 || c >= g.cols then Block else g.grid.(r).(c)
 
 let above g r c = get g (r - 1) c
@@ -143,3 +147,28 @@ let p1 filename =
   let grid = lines_to_grid lines in
   let _ = improve grid 0 in
   score grid
+
+let display g =
+  let unknowns = ref 0 in
+  Printf.printf "Displaying grid:\n";
+  for r = 0 to g.rows - 1 do
+    for c = 0 to g.cols - 1 do
+      if g.grid.(r).(c) = Unknown then incr unknowns;
+      print_char (symbol_to_char g.grid.(r).(c))
+    done;
+    print_newline ()
+  done;
+  Printf.printf "Unknowns: %d\n" !unknowns
+
+(*
+  Order directions for checking neighbors.
+  Pick a known symbol as a starting point.
+  Follow the path (by priority direction) until encounter an Unknown OR the starting point again.
+    If starting point again AND path length is count of all points, stop -- puzzle solved.
+    Otherwise, 
+      Select the next allowable option by priority.
+      Improve the map. If an inconsistency is detected, backtrack immediately.
+      Backtrack to the previous decision and try the next available option.
+  From available options, pick one by priority.
+
+*)
