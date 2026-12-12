@@ -19,7 +19,9 @@ Continuing using Advent of Code for learning new-to-me languages, ...
 * Day 8: "Off by one" for days...
 * Day 9: Busy day -- half done. Beginning to think this year may have been better with Prolog or the like...
 * Day 10: Depressing. Hardly had time to look.
-* Day 11: A serious flex for functional programing style! Probably the first time I smiled with little, elegant patterns.
+* Day 11: 
+  * A serious flex for functional programing style! Probably the first time I smiled with little, elegant patterns.
+  * Also dropped back for Day 10, Part One (Parallel DFSes)
 
 **Event URL:** https://adventofcode.com/
 
@@ -36,3 +38,4 @@ Continuing using Advent of Code for learning new-to-me languages, ...
 | [9](lib/d09.ml) | [Peaceful Parlor](https://adventofcode.com/2026/day/9) | Position constraints. | OCaml | ✅ |  |
 | [10](lib/d10.ml) | [Icy Expanse](https://adventofcode.com/2026/day/10) | Shortest paths, potentially parallel processing. Hope no Dijkstra... | OCaml | 12 Dec 26 |  |
 | [11](lib/d11.ml) | [Sprawling Warehouse](https://adventofcode.com/2026/day/11) | Images and pre-images from applying functions. Functional programming bliss! | OCaml | ✅ | ✅ |
+| [12](lib/d12.ml) | [Unfathomable Workshop](https://adventofcode.com/2026/day/12) | Amalgamation of many of the above... | OCaml |  |  |
