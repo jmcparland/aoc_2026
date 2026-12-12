@@ -34,5 +34,5 @@ Continuing using Advent of Code for learning new-to-me languages, ...
 | 7 | [Lava Flows](https://adventofcode.com/2026/day/7) | **(SKIP)** Linear Equations | OCaml |  |  |
 | [8](lib/d08.ml) | [Word Pass](https://adventofcode.com/2026/day/8) | Be smarter than brute force. Map back to source. | OCaml | ✅ | ✅ |
 | [9](lib/d09.ml) | [Peaceful Parlor](https://adventofcode.com/2026/day/9) | Position constraints. | OCaml | ✅ |  |
-| [10](lib/d10.ml) | [Icy Expanse](https://adventofcode.com/2026/day/10) | Shortest paths, potentially parallel processing. Hope no Dijkstra... | OCaml |  |  |
+| [10](lib/d10.ml) | [Icy Expanse](https://adventofcode.com/2026/day/10) | Shortest paths, potentially parallel processing. Hope no Dijkstra... | OCaml | 12 Dec 26 |  |
 | [11](lib/d11.ml) | [Sprawling Warehouse](https://adventofcode.com/2026/day/11) | Images and pre-images from applying functions. Functional programming bliss! | OCaml | ✅ | ✅ |
